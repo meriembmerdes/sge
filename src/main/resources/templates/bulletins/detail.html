@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bulletin</title>
+</head>
+<body>
+<h1>BULLETIN DE NOTES</h1>
+<p>
+    Étudiant :
+    <span th:text="${bulletin.etudiant.nom}"></span>
+    <span th:text="${bulletin.etudiant.prenom}"></span>
+</p>
+<p>
+    Groupe :
+    <span th:text="${bulletin.etudiant.groupe}"></span>
+</p>
+<table border="1">
+    <tr>
+        <th>Module</th>
+        <th>Coefficient</th>
+        <th>Note</th>
+    </tr>
+    <tr th:each="n : ${bulletin.notes}">
+        <td th:text="${n.module.nom}"></td>
+        <td th:text="${n.module.coefficient}"></td>
+        <td th:text="${n.valeur}"></td>
+    </tr>
+</table>
+<h3>
+    Moyenne :
+    <span th:text="${bulletin.moyenneGenerale}"></span>
+</h3>
+<h3>
+    Mention :
+    <span th:text="${bulletin.mention}"></span>
+</h3>
+<h3>
+    Résultat :
+    <span th:text="${bulletin.admis} ? 'ADMIS' : 'AJOURNÉ'"></span>
+</h3>
+<a th:href="@{/bulletins}">
+    Retour
+</a>
+</body>
+</html>
